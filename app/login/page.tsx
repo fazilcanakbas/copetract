@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Percent } from "lucide-react";
 
 export default function LoginPage() {
   return (
@@ -7,43 +8,54 @@ export default function LoginPage() {
       className="min-h-screen flex"
       style={{
         background:
-          "linear-gradient(to right, rgba(215, 255, 160, 0.3) 0%, rgba(232, 240, 221, 0.4) 50%, #F2F2F2 100%)",
+          "linear-gradient(to right, rgba(215, 255, 160, 0.4) 0%, rgba(232, 240, 221, 0.3) 50%, rgba(248, 248, 248, 0.2) 80%, white 100%)",
       }}
     >
       {/* Left Section - Marketing Content */}
-      <div className="flex-1 flex flex-col justify-between p-12">
-        {/* Logo Text */}
-        <div>
-          <h1 className="font-rflex font-semibold text-2xl text-black mb-12">
-            CopeTract
+      <div className="flex-1 flex flex-col p-8">
+        {/* Logo Text - Top Left */}
+        <div className="mb-12">
+          <h1 className="font-rflex font-bold text-[34px] text-black">
+            copetract
           </h1>
         </div>
 
-        {/* Main Content */}
-        <div className="max-w-2xl">
-          <h1 className="font-rflex font-bold text-5xl md:text-6xl text-black mb-6">
-            Spend{" "}
-            <span className="bg-green-500 text-white px-3 py-1 rounded">
-              51% less time
-            </span>{" "}
-            onboarding global employees
-          </h1>
-          <p className="font-rflex font-normal text-xl text-black mb-8">
-            Let us handle global HR for you—including hiring, compliance,
-            onboarding, invoicing, payments and more.
-          </p>
-          <p className="font-rflex font-semibold text-lg text-black">
-            Used by 25,000+ companies
-          </p>
+        {/* Main Content - Centered Vertically */}
+        <div className="flex-1 flex flex-col justify-center items-center mx-auto">
+          <div className="max-w-lg mb-4">
+            <h1 className="font-rflex font-bold text-4xl text-black leading-tight text-center">
+              Spend{" "}
+              <span
+                className="bg-[#00BD68] text-white px-3 py-1.5 inline-block"
+                style={{
+                  clipPath: "polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px))",
+                }}
+              >
+                <span className="whitespace-nowrap flex items-center">
+                  51<Percent className="w-8 h-8 mx-0.5" />{" "}
+                  <span className="ml-1">less time</span>
+                </span>
+              </span>{" "}
+              onboarding global employees
+            </h1>
+          </div>
+          <div className="max-w-lg mb-8">
+            <p className="font-rflex font-normal text-lg text-black leading-relaxed text-center">
+              Let us handle global HR for you—including hiring, compliance,
+              onboarding, invoicing, payments and more.
+            </p>
+          </div>
+          <div className="border-t border-gray-300 w-full pt-4">
+            <p className="font-rflex font-normal text-base text-gray-600 text-center">
+              Used by 25,000+ companies
+            </p>
+          </div>
         </div>
-
-        {/* Bottom spacing */}
-        <div></div>
       </div>
 
       {/* Right Section - Sign In Form */}
       <div className="flex-1 flex items-center justify-center p-12">
-        <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-lg">
+        <div className="bg-white rounded-2xl p-10 w-full max-w-md shadow-xl">
           {/* Sign In Title */}
           <h2 className="font-rflex font-bold text-3xl text-black mb-8">
             Sign In
@@ -54,17 +66,26 @@ export default function LoginPage() {
             <input
               type="email"
               placeholder="Email"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg font-rflex font-normal text-base focus:outline-none focus:border-black"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg font-rflex font-normal text-base text-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
             />
           </div>
 
           {/* Password Input */}
-          <div className="mb-2">
+          <div className="mb-6">
+            {/* Forgot password link - above password field, right aligned */}
+            <div className="flex justify-end mb-2">
+              <Link
+                href="/forgot-password"
+                className="text-[14px] font-rflex font-normal text-green-500 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <div className="relative">
               <input
                 type="password"
                 placeholder="Password"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg font-rflex font-normal text-base focus:outline-none focus:border-black pr-12"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg font-rflex font-normal text-base text-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent pr-12"
               />
               <button
                 type="button"
@@ -86,32 +107,22 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Forgot Password */}
-          <div className="mb-6 text-right">
-            <Link
-              href="/forgot-password"
-              className="font-rflex font-normal text-sm text-black hover:opacity-80"
-            >
-              Forgot password?
-            </Link>
-          </div>
-
           {/* Sign In Button */}
-          <button className="w-full bg-green-500 text-white font-rflex font-semibold text-base py-3 rounded-lg hover:bg-green-600 transition-colors mb-6">
+          <button className="w-full bg-green-500 text-white font-rflex font-bold text-base py-3 rounded-lg hover:bg-green-600 transition-colors mb-6">
             Sign In
           </button>
 
           {/* Divider */}
           <div className="flex items-center mb-6">
             <div className="flex-1 border-t border-gray-300"></div>
-            <span className="px-4 font-rflex font-normal text-sm text-gray-500">
+            <span className="px-4 font-rflex font-bold text-sm text-black">
               or
             </span>
             <div className="flex-1 border-t border-gray-300"></div>
           </div>
 
           {/* Social Login Buttons */}
-          <div className="space-y-3">
+          <div className="space-y-3 mb-6">
             <button className="w-full border border-gray-300 rounded-lg py-3 px-4 flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors">
               <Image
                 src="/google.svg"
@@ -120,7 +131,7 @@ export default function LoginPage() {
                 height={20}
                 className="w-5 h-5"
               />
-              <span className="font-rflex font-normal text-base text-black">
+              <span className="font-rflex font-normal text-lg text-black">
                 Sign in with Google
               </span>
             </button>
@@ -132,18 +143,18 @@ export default function LoginPage() {
                 height={20}
                 className="w-5 h-5"
               />
-              <span className="font-rflex font-normal text-base text-black">
+              <span className="font-rflex font-normal text-lg text-black">
                 Continue with Apple
               </span>
             </button>
           </div>
 
           {/* Bottom Text */}
-          <p className="mt-6 text-center font-rflex font-normal text-sm text-black">
+          <p className="text-center font-rflex font-bold text-sm text-black">
             Don&apos;t have an account?{" "}
             <Link
               href="/demo"
-              className="text-green-500 hover:underline font-semibold"
+              className="text-green-500 underline font-bold"
             >
               Book a demo
             </Link>{" "}
@@ -154,4 +165,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

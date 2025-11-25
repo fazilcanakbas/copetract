@@ -28,7 +28,7 @@ const prata = Prata({
 const rFlex = localFont({
   src: [
     {
-      path: "../public/fonts/RFlexBold.ttf",
+      path: "../public/fonts/RFlexRegular.ttf",
       weight: "400",
       style: "normal",
     },
