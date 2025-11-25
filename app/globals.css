@@ -10,6 +10,20 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins);
+  --font-prata: var(--font-prata);
+}
+
+.font-poppins {
+  font-family: var(--font-poppins);
+}
+
+.font-prata {
+  font-family: var(--font-prata);
+}
+
+.font-rflex {
+  font-family: var(--font-rflex);
 }
 
 @media (prefers-color-scheme: dark) {
